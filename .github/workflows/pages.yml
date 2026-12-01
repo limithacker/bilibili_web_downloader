@@ -1,0 +1,50 @@
+# 将仓库中的 dist/ 目录发布到 GitHub Pages
+#
+# 使用前提：
+#   1. 仓库为 Public（或已开通 Pages 的私有仓库）
+#   2. Settings → Pages → Source 选择 "GitHub Actions"
+#   3. dist/ 已提交到仓库（本项目的构建产物不忽略）
+#
+# 部署完成后访问：
+#   https://<用户名>.github.io/<仓库名>/bookmark.html
+
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'dist/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

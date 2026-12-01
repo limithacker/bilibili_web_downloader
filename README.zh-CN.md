@@ -35,7 +35,8 @@
 需要安装用户脚本管理器：[脚本猫](https://scriptcat.org/)（国内推荐）、Tampermonkey 或 Violentmonkey。
 
 - **脚本猫商店：** [script-show-page/9261](https://scriptcat.org/zh-CN/script-show-page/9261)
-- **从 GitHub 安装：** [dist/user.js](https://raw.githubusercontent.com/limithacker/bilibili_web_downloader/main/dist/user.js)
+- **GitHub Pages（国内推荐）：** [user.js](https://limithacker.github.io/bilibili_web_downloader/user.js)
+- **备用地址（raw.githubusercontent.com）：** [dist/user.js](https://raw.githubusercontent.com/limithacker/bilibili_web_downloader/main/dist/user.js)
 
 安装后打开任意 B 站视频页，右下角会出现悬浮按钮。
 

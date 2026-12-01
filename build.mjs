@@ -128,8 +128,32 @@ document.getElementById('copy').addEventListener('click', async function () {
 
 writeFileSync(join(dist, 'bookmark.html'), html, 'utf8');
 
+// 5. 站点根路径跳转到安装页
+const index = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bilibili视频一键下载</title>
+<meta http-equiv="refresh" content="0; url=./bookmark.html">
+<link rel="canonical" href="./bookmark.html">
+<style>
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#f6f8fa;color:#1f2328;
+       font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  a{color:#ff6699}
+</style>
+</head>
+<body>
+<p>正在跳转到 <a href="./bookmark.html">安装页面</a>…</p>
+</body>
+</html>`;
+
+writeFileSync(join(dist, 'index.html'), index, 'utf8');
+
 console.log('构建完成：');
 console.log('  dist/user.js        ' + (readFileSync(join(dist, 'user.js')).length / 1024).toFixed(1) + ' KB');
 console.log('  dist/bookmark.js    ' + (bookmarkCode.length / 1024).toFixed(1) + ' KB');
 console.log('  dist/bookmarklet.txt ' + (bookmarklet.length / 1024).toFixed(1) + ' KB');
 console.log('  dist/bookmark.html  ' + (html.length / 1024).toFixed(1) + ' KB');
+console.log('  dist/index.html     ' + (index.length / 1024).toFixed(1) + ' KB (跳转到 bookmark.html)');

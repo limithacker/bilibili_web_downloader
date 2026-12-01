@@ -37,7 +37,8 @@ Small files are processed in a Web Worker so the page stays responsive. Files ab
 Requires a userscript manager: [ScriptCat](https://scriptcat.org/) (recommended for users in mainland China), Tampermonkey, or Violentmonkey.
 
 - **ScriptCat store:** [script-show-page/9261](https://scriptcat.org/zh-CN/script-show-page/9261)
-- **Install from GitHub:** [dist/user.js](https://raw.githubusercontent.com/limithacker/bilibili_web_downloader/main/dist/user.js)
+- **GitHub Pages (recommended for mainland China):** [user.js](https://limithacker.github.io/bilibili_web_downloader/user.js)
+- **Fallback (raw.githubusercontent.com):** [dist/user.js](https://raw.githubusercontent.com/limithacker/bilibili_web_downloader/main/dist/user.js)
 
 After installation, open any Bilibili video page — a floating button appears in the bottom-right corner.
 
