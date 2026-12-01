@@ -1,0 +1,23 @@
+{
+  "name": "bilibili-web-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilibili one-click video downloader — userscript + bookmarklet",
+  "license": "MIT",
+  "author": "前端工程师",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/limithacker/bilibili_web_downloader"
+  },
+  "homepage": "https://github.com/limithacker/bilibili_web_downloader",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && node build.mjs",
+    "build:clean": "node build.mjs --clean"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}
